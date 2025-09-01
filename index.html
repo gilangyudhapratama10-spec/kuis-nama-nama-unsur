@@ -8,13 +8,9 @@
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background: linear-gradient(120deg, #74ebd5, #ACB6E5);
-      margin: 0; 
-      padding: 0;
-      display: flex; 
-      justify-content: center; 
-      align-items: center;
-      min-height: 100vh; 
-      flex-direction: column;
+      margin: 0; padding: 0;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; flex-direction: column;
     }
     .game-container {
       background: #fff;
@@ -23,239 +19,134 @@
       box-shadow: 0 6px 20px rgba(0,0,0,0.15);
       text-align: center;
       width: 90%;
-      max-width: 400px;
+      max-width: 420px;
       transition: transform 0.3s ease;
     }
-    .game-container.shake {
-      animation: shake 0.5s;
+    h1 { margin-bottom: 1rem; color: #2c3e50; font-size: 1.8rem; }
+    input {
+      width: 100%;
+      padding: 0.7rem;
+      margin: 0.5rem 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
     }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-8px); }
-      40%, 80% { transform: translateX(8px); }
-    }
-    h1 { 
-      margin-bottom: 1rem; 
-      color: #2c3e50; 
-      font-size: 1.8rem;
-    }
-    .score-container {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 1rem;
-      font-weight: bold;
-      color: #34495e;
-    }
-    .symbol {
-      font-size: 4.5rem; 
-      font-weight: bold;
-      margin: 1.5rem 0;
-      color: #2c3e50;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-      transition: transform 0.3s ease;
-    }
-    .symbol.zoom {
-      transform: scale(1.1);
-    }
-    .options {
-      display: grid; 
-      grid-template-columns: 1fr 1fr;
-      gap: 0.8rem; 
-      margin-top: 1.5rem;
-    }
-    button {
-      padding: 0.9rem;
+    .btn {
+      padding: 0.9rem 1.5rem;
       border: none;
       border-radius: 10px;
-      background: #3498db; 
+      background: #3498db;
       color: white;
       cursor: pointer;
-      transition: all 0.3s;
       font-weight: 600;
-    }
-    button:hover { 
-      background: #2980b9; 
-      transform: translateY(-2px);
-    }
-    button:disabled {
-      background: #bdc3c7;
-      cursor: not-allowed;
-      transform: none;
-    }
-    button.selected {
-      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.5);
-    }
-    #next-btn {
-      margin-top: 1.5rem;
-      padding: 0.9rem 1.5rem;
-      background: #2ecc71;
-      width: 100%;
-    }
-    #next-btn:hover {
-      background: #27ae60;
-    }
-    .result {
-      margin-top: 1.5rem;
-      font-weight: bold;
-      font-size: 1.1rem;
-      min-height: 1.8rem;
-      transition: all 0.3s ease;
-    }
-    .progress-bar {
-      height: 8px;
-      background: #ecf0f1;
-      border-radius: 4px;
-      margin: 1rem 0;
-      overflow: hidden;
-    }
-    .progress {
-      height: 100%;
-      background: #3498db;
-      width: 0%;
-      transition: width 0.5s ease;
-    }
-    .game-over {
-      text-align: center;
-      padding: 2rem;
-    }
-    .game-over h2 {
-      color: #2c3e50;
-      margin-bottom: 1rem;
-    }
-    .restart-btn {
-      background: #e74c3c;
       margin-top: 1rem;
-      padding: 0.9rem 1.5rem;
+      width: 100%;
+      transition: 0.3s;
     }
-    .restart-btn:hover {
-      background: #c0392b;
-    }
-    .celebration {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-    }
+    .btn:hover { background: #2980b9; }
+    .restart-btn { background: #e74c3c; }
+    .restart-btn:hover { background: #c0392b; }
+    .score-container { display: flex; justify-content: space-between; margin-bottom: 1rem; font-weight: bold; color: #34495e; }
+    .symbol { font-size: 4.5rem; font-weight: bold; margin: 1.5rem 0; color: #2c3e50; }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1.5rem; }
+    button { padding: 0.9rem; border: none; border-radius: 10px; background: #3498db; color: white; cursor: pointer; font-weight: 600; }
+    button:hover { background: #2980b9; transform: translateY(-2px); }
+    button:disabled { background: #bdc3c7; cursor: not-allowed; transform: none; }
+    .result { margin-top: 1.5rem; font-weight: bold; font-size: 1.1rem; min-height: 1.8rem; }
+    .progress-bar { height: 8px; background: #ecf0f1; border-radius: 4px; margin: 1rem 0; overflow: hidden; }
+    .progress { height: 100%; background: #3498db; width: 0%; transition: width 0.5s ease; }
+    .game-over { text-align: center; padding: 2rem; }
+    .game-over h2 { color: #2c3e50; margin-bottom: 1rem; }
   </style>
 </head>
 <body>
-  <div class="game-container">
+  <div class="game-container" id="container">
+    <!-- Halaman Input Awal -->
     <h1>Game Tebak Unsur Kimia</h1>
-    <div class="score-container">
-      <span>Skor: <span id="score">0</span></span>
-      <span>Pertanyaan: <span id="question-count">1</span>/<span id="total-questions">5</span></span>
-    </div>
-    <div class="progress-bar">
-      <div class="progress" id="progress"></div>
-    </div>
-    <p>Tebak nama unsur dari simbol berikut:</p>
-    <div class="symbol" id="symbol">H</div>
-    <div class="options" id="options"></div>
-    <div class="result" id="result"></div>
-    <button id="next-btn" onclick="nextQuestion()">➡️ Soal Berikutnya</button>
+    <p>Masukkan identitas Anda:</p>
+    <input type="text" id="nama" placeholder="Nama">
+    <input type="text" id="kelas" placeholder="Kelas">
+    <button class="btn" onclick="startGame()">Mulai Game</button>
   </div>
 
   <script>
-    const DATA = [
-  { symbol: "H", answer: "Hidrogen", choices: ["Hidrogen", "Helium", "Hafnium", "Holmium", "Hassium"] },
-  { symbol: "He", answer: "Helium", choices: ["Helium", "Hidrogen", "Hafnium", "Holmium", "Hassium"] },
-  { symbol: "Li", answer: "Litium", choices: ["Litium", "Lutetium", "Lawrensium", "Lantanium", "Lorentzium"] },
-  { symbol: "Be", answer: "Berilium", choices: ["Berilium", "Bismut", "Berkelium", "Boron", "Bohrium"] },
-  { symbol: "B", answer: "Boron", choices: ["Boron", "Brom", "Barium", "Berkelium", "Bohrium"] },
-  { symbol: "C", answer: "Karbon", choices: ["Karbon", "Kalsium", "Kadmium", "Kobalt", "Kromium"] },
-  { symbol: "N", answer: "Nitrogen", choices: ["Nitrogen", "Neon", "Natrium", "Niobium", "Nikel"] },
-  { symbol: "O", answer: "Oksigen", choices: ["Oksigen", "Osmium", "Oganeson", "Obsidium", "Oktaenium"] },
-  { symbol: "F", answer: "Fluorin", choices: ["Fluorin", "Fermium", "Francium", "Flerovium", "Fosfor"] },
-  { symbol: "Ne", answer: "Neon", choices: ["Neon", "Natrium", "Niobium", "Neptunium", "Nitrogen"] },
-  { symbol: "Na", answer: "Natrium", choices: ["Natrium", "Neon", "Niobium", "Neptunium", "Nikel"] },
-  { symbol: "Mg", answer: "Magnesium", choices: ["Magnesium", "Mangan", "Meitnerium", "Molibdenum", "Mercurium"] },
-  { symbol: "Al", answer: "Aluminium", choices: ["Aluminium", "Argon", "Antimon", "Aktinium", "Amerisium"] },
-  { symbol: "Si", answer: "Silikon", choices: ["Silikon", "Sulfur", "Samarium", "Seaborgium", "Skandium"] },
-  { symbol: "P", answer: "Fosfor", choices: ["Fosfor", "Fluorin", "Francium", "Fermium", "Polonium"] },
-  { symbol: "S", answer: "Sulfur", choices: ["Sulfur", "Silikon", "Stronsium", "Skandium", "Samararium"] },
-  { symbol: "Cl", answer: "Klorin", choices: ["Klorin", "Kalsium", "Kobalt", "Kadmium", "Kripton"] },
-  { symbol: "Ar", answer: "Argon", choices: ["Argon", "Astatin", "Arsenik", "Amerisium", "Aktinium"] },
-  { symbol: "K", answer: "Kalium", choices: ["Kalium", "Kalsium", "Kripton", "Kadmium", "Kobalt"] },
-  { symbol: "Ca", answer: "Kalsium", choices: ["Kalsium", "Kalium", "Kadmium", "Kripton", "Kobalt"] },
-  { symbol: "Fe", answer: "Besi", choices: ["Besi", "Fermium", "Francium", "Fluorin", "Flerovium"] },
-  { symbol: "Cu", answer: "Tembaga", choices: ["Tembaga", "Kobalt", "Kadmium", "Kromium", "Kalsium"] },
-  { symbol: "Zn", answer: "Seng", choices: ["Seng", "Zirkonium", "Zeinon", "Zircon", "Zirconium"] },
-  { symbol: "Ag", answer: "Perak", choices: ["Perak", "Emas", "Platina", "Palladium", "Plutonium"] },
-  { symbol: "Au", answer: "Emas", choices: ["Emas", "Perak", "Platina", "Palladium", "Polonium"] },
-  { symbol: "Hg", answer: "Raksa", choices: ["Raksa", "Hafnium", "Holmium", "Hassium", "Hidrogen"] },
-  { symbol: "Pb", answer: "Timbal", choices: ["Timbal", "Timah", "Tantalum", "Teknesium", "Titanium"] },
-  { symbol: "Sn", answer: "Timah", choices: ["Timah", "Timbal", "Titanium", "Talium", "Tantalum"] },
-  { symbol: "U", answer: "Uranium", choices: ["Uranium", "Ununium", "Ununtrium", "Ununoktium", "Ununhexium"] },
-  { symbol: "Pt", answer: "Platina", choices: ["Platina", "Palladium", "Perak", "Emas", "Plutonium"] }
-];
+    const DATA = [ { symbol: "H", answer: "Hidrogen", choices: ["Hidrogen", "Helium", "Hafnium", "Holmium", "Hassium"] }, { symbol: "He", answer: "Helium", choices: ["Helium", "Hidrogen", "Hafnium", "Holmium", "Hassium"] }, { symbol: "Li", answer: "Litium", choices: ["Litium", "Lutetium", "Lawrensium", "Lantanium", "Lorentzium"] }, { symbol: "Be", answer: "Berilium", choices: ["Berilium", "Bismut", "Berkelium", "Boron", "Bohrium"] }, { symbol: "B", answer: "Boron", choices: ["Boron", "Brom", "Barium", "Berkelium", "Bohrium"] }, { symbol: "C", answer: "Karbon", choices: ["Karbon", "Kalsium", "Kadmium", "Kobalt", "Kromium"] }, { symbol: "N", answer: "Nitrogen", choices: ["Nitrogen", "Neon", "Natrium", "Niobium", "Nikel"] }, { symbol: "O", answer: "Oksigen", choices: ["Oksigen", "Osmium", "Oganeson", "Obsidium", "Oktaenium"] }, { symbol: "F", answer: "Fluorin", choices: ["Fluorin", "Fermium", "Francium", "Flerovium", "Fosfor"] }, { symbol: "Ne", answer: "Neon", choices: ["Neon", "Natrium", "Niobium", "Neptunium", "Nitrogen"] }, { symbol: "Na", answer: "Natrium", choices: ["Natrium", "Neon", "Niobium", "Neptunium", "Nikel"] }, { symbol: "Mg", answer: "Magnesium", choices: ["Magnesium", "Mangan", "Meitnerium", "Molibdenum", "Mercurium"] }, { symbol: "Al", answer: "Aluminium", choices: ["Aluminium", "Argon", "Antimon", "Aktinium", "Amerisium"] }, { symbol: "Si", answer: "Silikon", choices: ["Silikon", "Sulfur", "Samarium", "Seaborgium", "Skandium"] }, { symbol: "P", answer: "Fosfor", choices: ["Fosfor", "Fluorin", "Francium", "Fermium", "Polonium"] }, { symbol: "S", answer: "Sulfur", choices: ["Sulfur", "Silikon", "Stronsium", "Skandium", "Samararium"] }, { symbol: "Cl", answer: "Klorin", choices: ["Klorin", "Kalsium", "Kobalt", "Kadmium", "Kripton"] }, { symbol: "Ar", answer: "Argon", choices: ["Argon", "Astatin", "Arsenik", "Amerisium", "Aktinium"] }, { symbol: "K", answer: "Kalium", choices: ["Kalium", "Kalsium", "Kripton", "Kadmium", "Kobalt"] }, { symbol: "Ca", answer: "Kalsium", choices: ["Kalsium", "Kalium", "Kadmium", "Kripton", "Kobalt"] }, { symbol: "Fe", answer: "Besi", choices: ["Besi", "Fermium", "Francium", "Fluorin", "Flerovium"] }, { symbol: "Cu", answer: "Tembaga", choices: ["Tembaga", "Kobalt", "Kadmium", "Kromium", "Kalsium"] }, { symbol: "Zn", answer: "Seng", choices: ["Seng", "Zirkonium", "Zeinon", "Zircon", "Zirconium"] }, { symbol: "Ag", answer: "Perak", choices: ["Perak", "Emas", "Platina", "Palladium", "Plutonium"] }, { symbol: "Au", answer: "Emas", choices: ["Emas", "Perak", "Platina", "Palladium", "Polonium"] }, { symbol: "Hg", answer: "Raksa", choices: ["Raksa", "Hafnium", "Holmium", "Hassium", "Hidrogen"] }, { symbol: "Pb", answer: "Timbal", choices: ["Timbal", "Timah", "Tantalum", "Teknesium", "Titanium"] }, { symbol: "Sn", answer: "Timah", choices: ["Timah", "Timbal", "Titanium", "Talium", "Tantalum"] }, { symbol: "U", answer: "Uranium", choices: ["Uranium", "Ununium", "Ununtrium", "Ununoktium", "Ununhexium"] }, { symbol: "Pt", answer: "Platina", choices: ["Platina", "Palladium", "Perak", "Emas", "Plutonium"] } ];
 
     let currentIndex = 0;
     let score = 0;
     let answered = false;
+    let namaSiswa = "";
+    let kelasSiswa = "";
+
+    function startGame() {
+      namaSiswa = document.getElementById("nama").value.trim();
+      kelasSiswa = document.getElementById("kelas").value.trim();
+      if (!namaSiswa || !kelasSiswa) {
+        alert("Nama dan Kelas harus diisi!");
+        return;
+      }
+
+      const container = document.getElementById("container");
+      container.innerHTML = `
+        <h1>Game Tebak Unsur Kimia</h1>
+        <div class="score-container">
+          <span>Skor: <span id="score">0</span></span>
+          <span>Pertanyaan: <span id="question-count">1</span>/<span id="total-questions">${DATA.length}</span></span>
+        </div>
+        <div class="progress-bar"><div class="progress" id="progress"></div></div>
+        <p>Tebak nama unsur dari simbol berikut:</p>
+        <div class="symbol" id="symbol"></div>
+        <div class="options" id="options"></div>
+        <div class="result" id="result"></div>
+        <button id="next-btn" onclick="nextQuestion()">➡️ Soal Berikutnya</button>
+      `;
+      currentIndex = 0; score = 0;
+      loadQuestion();
+    }
 
     function loadQuestion() {
       answered = false;
       const q = DATA[currentIndex];
       document.getElementById("symbol").textContent = q.symbol;
-      
-      // Tambah efek animasi pada simbol
-      const symbolElement = document.getElementById("symbol");
-      symbolElement.classList.add("zoom");
-      setTimeout(() => symbolElement.classList.remove("zoom"), 300);
-      
+
       const optionsDiv = document.getElementById("options");
       optionsDiv.innerHTML = "";
-      
-      // Acak pilihan jawaban
       q.choices.sort(() => Math.random() - 0.5).forEach(choice => {
         const btn = document.createElement("button");
         btn.textContent = choice;
         btn.onclick = () => checkAnswer(choice, btn);
         optionsDiv.appendChild(btn);
       });
-      
+
       document.getElementById("result").textContent = "";
       document.getElementById("question-count").textContent = currentIndex + 1;
       document.getElementById("next-btn").disabled = true;
-      
-      // Update progress bar
-      document.getElementById("progress").style.width = `${((currentIndex + 1) / DATA.length) * 100}%`;
+      document.getElementById("progress").style.width = `${((currentIndex) / DATA.length) * 100}%`;
     }
 
-    function checkAnswer(choice, buttonElement) {
+    function checkAnswer(choice, btn) {
       if (answered) return;
-      
       answered = true;
       const q = DATA[currentIndex];
       const result = document.getElementById("result");
       const options = document.getElementById("options").getElementsByTagName("button");
-      
-      // Tandai tombol yang dipilih
-      buttonElement.classList.add("selected");
-      
-      // Nonaktifkan semua tombol setelah menjawab
-      for (let btn of options) {
-        btn.disabled = true;
-        if (btn.textContent === q.answer) {
-          btn.style.background = "#2ecc71"; // Hijau untuk jawaban benar
-        } else if (btn.textContent === choice && choice !== q.answer) {
-          btn.style.background = "#e74c3c"; // Merah untuk jawaban salah
-        }
+
+      for (let b of options) {
+        b.disabled = true;
+        if (b.textContent === q.answer) b.style.background = "#2ecc71";
+        else if (b.textContent === choice && choice !== q.answer) b.style.background = "#e74c3c";
       }
-      
+
       if (choice === q.answer) {
         result.textContent = "✅ Benar!";
         result.style.color = "green";
-        score++;
+        // Skoring sesuai bobot
+        if (currentIndex < 20) score += 3; // 20 soal pertama
+        else score += 4;                  // 10 soal terakhir
         document.getElementById("score").textContent = score;
       } else {
         result.textContent = `❌ Salah. Jawaban benar: ${q.answer}`;
         result.style.color = "red";
-        // Tambah efek shake pada container
-        document.querySelector(".game-container").classList.add("shake");
-        setTimeout(() => {
-          document.querySelector(".game-container").classList.remove("shake");
-        }, 500);
       }
-      
       document.getElementById("next-btn").disabled = false;
     }
 
@@ -264,74 +155,23 @@
         currentIndex++;
         loadQuestion();
       } else {
-        // Game selesai
         showGameOver();
       }
     }
 
     function showGameOver() {
-      const gameContainer = document.querySelector(".game-container");
-      let celebrationEmoji = "";
-      let message = "";
-      
-      if (score === DATA.length) {
-        celebrationEmoji = "🎉";
-        message = "Sempurna! Anda benar semua!";
-      } else if (score >= DATA.length * 0.7) {
-        celebrationEmoji = "👍";
-        message = "Kerja bagus!";
-      } else if (score >= DATA.length * 0.5) {
-        celebrationEmoji = "🙂";
-        message = "Lumayan! Terus tingkatkan!";
-      } else {
-        celebrationEmoji = "💪";
-        message = "Terus belajar ya!";
-      }
-      
-      gameContainer.innerHTML = `
+      const container = document.getElementById("container");
+      container.innerHTML = `
         <div class="game-over">
-          <div class="celebration">${celebrationEmoji}</div>
           <h2>Permainan Selesai!</h2>
-          <p>Skor akhir Anda: <strong>${score}/${DATA.length}</strong></p>
-          <p>${message}</p>
-          <button class="restart-btn" onclick="restartGame()">🔄 Main Lagi</button>
+          <p><strong>Nama:</strong> ${namaSiswa}</p>
+          <p><strong>Kelas:</strong> ${kelasSiswa}</p>
+          <p><strong>Skor Akhir:</strong> ${score} / 100</p>
+          <p>${score === 100 ? "🎉 Sempurna!" : score >= 70 ? "👍 Bagus sekali!" : "💪 Tetap semangat belajar!"}</p>
+          <button class="restart-btn btn" onclick="location.reload()">🔄 Main Lagi</button>
         </div>
       `;
     }
-
-    function restartGame() {
-      currentIndex = 0;
-      score = 0;
-      
-      // Kembali ke tampilan awal
-      const gameContainer = document.querySelector(".game-container");
-      gameContainer.innerHTML = `
-        <h1>Mini Game Kimia</h1>
-        <div class="score-container">
-          <span>Skor: <span id="score">0</span></span>
-          <span>Pertanyaan: <span id="question-count">1</span>/<span id="total-questions">${DATA.length}</span></span>
-        </div>
-        <div class="progress-bar">
-          <div class="progress" id="progress"></div>
-        </div>
-        <p>Tebak nama unsur dari simbol berikut:</p>
-        <div class="symbol" id="symbol">H</div>
-        <div class="options" id="options"></div>
-        <div class="result" id="result"></div>
-        <button id="next-btn" onclick="nextQuestion()">➡️ Soal Berikutnya</button>
-      `;
-      
-      // Inisialisasi ulang game
-      document.getElementById("total-questions").textContent = DATA.length;
-      document.getElementById("score").textContent = score;
-      loadQuestion();
-    }
-
-    // Inisialisasi game
-    window.onload = function() {
-      document.getElementById("total-questions").textContent = DATA.length;
-      loadQuestion();
-    };
   </script>
 </body>
 </html>
